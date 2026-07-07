@@ -34,9 +34,9 @@
     </div>
     <div class="report-summary" style="background: linear-gradient(135deg, #d97706, #fbbf24);">
       <h2>总体评分</h2>
-      <div class="total-score">60.0<span class="denom"> / 100</span></div>
-      <p style="margin-top: 8px; opacity: 0.95;">C级 - 及格，需要改进</p>
-      <p style="margin-top: 4px; opacity: 0.9; font-size: 0.9rem;">内容库质量优秀，但<strong>注册/登录网关存在 P0 致命缺陷</strong>，新用户无法进入核心创作流程。</p>
+      <div class="total-score">67.0<span class="denom"> / 100</span></div>
+      <p style="margin-top: 8px; opacity: 0.95;">D级 - 较差</p>
+      <p style="margin-top: 4px; opacity: 0.9; font-size: 0.9rem;">登录与内容浏览正常，但<strong>核心"创建项目"功能存在 P0 致命缺陷</strong>——即便登录成功，用户也无法创建任何短剧内容。</p>
     </div>
   </div>
 </header>
@@ -51,8 +51,8 @@
     </thead>
     <tbody>
       <tr>
-        <td>功能完整性</td><td><strong>7</strong></td><td>25</td>
-        <td><span class="score-bar"><span class="score-bar-fill" style="width:28%;background:var(--danger);"></span></span></td>
+        <td>功能完整性</td><td><strong>12</strong></td><td>25</td>
+        <td><span class="score-bar"><span class="score-bar-fill" style="width:48%;background:var(--danger);"></span></span></td>
         <td><span class="tag tag-danger">D</span></td>
       </tr>
       <tr>
@@ -66,13 +66,13 @@
         <td><span class="tag tag-success">A</span></td>
       </tr>
       <tr>
-        <td>安全性</td><td><strong>6</strong></td><td>10</td>
-        <td><span class="score-bar"><span class="score-bar-fill" style="width:60%;background:var(--warning);"></span></span></td>
+        <td>安全性</td><td><strong>7</strong></td><td>10</td>
+        <td><span class="score-bar"><span class="score-bar-fill" style="width:70%;background:var(--warning);"></span></span></td>
         <td><span class="tag tag-warning">C</span></td>
       </tr>
       <tr>
-        <td>用户体验</td><td><strong>12</strong></td><td>25</td>
-        <td><span class="score-bar"><span class="score-bar-fill" style="width:48%;background:var(--warning);"></span></span></td>
+        <td>用户体验</td><td><strong>13</strong></td><td>25</td>
+        <td><span class="score-bar"><span class="score-bar-fill" style="width:52%;background:var(--warning);"></span></span></td>
         <td><span class="tag tag-warning">C</span></td>
       </tr>
       <tr>
@@ -85,7 +85,7 @@
         <td><span class="score-bar"><span class="score-bar-fill" style="width:80%;background:var(--primary);"></span></span></td>
         <td><span class="tag tag-primary">B</span></td>
       </tr>
-      <tr class="total-row"><td>总计</td><td>60.0</td><td>100</td><td></td><td><span class="tag" style="background:var(--warning);color:#fff;">C</span></td></tr>
+      <tr class="total-row"><td>总计</td><td>67.0</td><td>100</td><td></td><td><span class="tag" style="background:var(--danger);color:#fff;">D</span></td></tr>
     </tbody>
   </table>
 
@@ -99,7 +99,7 @@
       <li>📖 浏览作品 / 灵感广场（公开内容，无需登录）</li>
       <li>📝 注册流程（点击"立即开始创作"进入注册页）</li>
       <li>🔑 登录流程（注册成功后应自动登录进入工作台）</li>
-      <li>🎬 创作流程（登录后才能使用——本次测试中因登录网关故障而无法到达）</li>
+      <li>🎬 创作流程（登录后可使用——本次用账号 12345/111111 登录成功进入工作台，但"创建项目"功能失效，无法创建内容）</li>
     </ul>
 
     <div class="callout callout-info">
@@ -115,21 +115,20 @@
     <div class="defect-item defect-p0">
       <span class="defect-badge" style="background: var(--danger);">P0</span>
       <div>
-        <strong>注册 / 登录网关完全失效，新用户无法进入创作流程</strong>
+        <strong>核心功能"创建项目"完全失效——已登录用户也无法创建任何内容</strong>
         <p style="margin-top: 4px; font-size: 0.9rem;">
-          完整缺陷链（已通过抓包确认）：
+          本次使用账号 <code>12345 / 111111</code>（邮箱已确认）登录成功并进入工作台，在「项目管理 → 创建项目」中填写完整表单（项目名称、短剧风格、描述等必填项均合规）后点击「创建」：
         </p>
-        <ol style="margin-top:6px; font-size:0.88rem; line-height:1.7;">
-          <li>注册时前端将"用户名"拼成 <code>用户名@miaoda.com</code> 这类<strong>无法验证的邮箱</strong>发往 Supabase（<code>auth/v1/signup</code>）。</li>
-          <li>首次提交后端返回 200 并创建用户，但因邮箱未确认，<strong>不返回会话 token</strong>；前端未做"请查收验证邮件"提示，也未跳转，<strong>静默停留在注册页</strong>（localStorage 无 token，URL 仍为 <code>/register</code>）。</li>
-          <li>用户再次点击"注册"→ 后端返回 <strong>422 <code>user_already_exists</code></strong>（"User already registered"），前端无任何友好引导。</li>
-          <li>用户改用"登录"→ 后端返回 <strong>400 <code>invalid_credentials</code></strong>（邮箱未确认，凭证无效）。</li>
-        </ol>
+        <ul style="margin-top:6px; font-size:0.88rem; line-height:1.7;">
+          <li>对话框正常关闭，但<strong>页面路由与项目列表无任何变化</strong>，"暂无项目 / 项目总数 0"保持不变。</li>
+          <li>通过页面注入的 <code>fetch</code> 钩子抓包确认：点击「创建」后，<strong>网络层完全没有发出任何"创建项目"的 POST/INSERT 请求</strong>，仅捕获到 2 个 GET（取当前用户、查项目列表返回空）。</li>
+          <li>控制台无任何报错（<code>window.onerror</code> / <code>console.error</code> 均为空），说明是<strong>前端提交逻辑未触发后端调用</strong>的静默失败，而非网络/后端异常。</li>
+        </ul>
         <p style="margin-top: 8px; font-size: 0.88rem; color: var(--text-muted);">
-          结论：一条完全合规的新用户路径（注册即用）被彻底阻断。由于创作是登录后功能，<strong>核心产品价值对全体新用户不可用</strong>。
+          结论：即便登录链路完全正常，用户仍<strong>无法创建短剧项目</strong>，平台核心产品价值对全体用户（含已登录用户）不可用。这是比登录更致命的 P0。
         </p>
         <p style="margin-top: 8px; font-size: 0.85rem; color: var(--text-muted);">
-          复现步骤：① 打开首页 → ② 点击"立即开始创作" → ③ 填写用户名/密码提交 → ④ 页面无跳转、无提示 → ⑤ 重试报"用户已存在" → ⑥ 登录报"凭证无效"
+          复现步骤：① 用已确认账号登录 → ② 进入「项目管理」→ ③ 点击「创建项目」→ ④ 填写名称+风格等必填项 → ⑤ 点击「创建」→ ⑥ 对话框关闭但项目列表仍为空、无创建请求发出
         </p>
       </div>
     </div>
@@ -138,9 +137,10 @@
     <div class="defect-item defect-p1">
       <span class="defect-badge" style="background: var(--warning);">P1</span>
       <div>
-        <strong>注册失败缺乏用户反馈与引导</strong>
+        <strong>新用户"注册即用"路径受阻（注册成功但未确认邮箱 → 无法登录）</strong>
         <p style="margin-top: 4px; font-size: 0.9rem;">
-          首次注册后端未返回会话时无成功/失败提示；再次注册仅以 422 静默失败，用户无法判断"是注册成功了还是失败了"。缺少"去登录 / 重发验证邮件"等引导，极易造成用户流失。
+          此前测试用 <code>testuser2026</code> 注册：后端 <code>auth/v1/signup</code> 返回 200 并创建用户，但邮箱 <code>testuser2026@miaoda.com</code> 未确认，<strong>不返回会话 token</strong>；前端既无"请查收验证邮件"提示也不跳转，静默停留在注册页。改用登录则后端返回 <strong>400 <code>invalid_credentials</code></strong>。
+          注：本次测试的 <code>12345</code> 账号邮箱<strong>已确认</strong>，故登录成功——说明该问题仅影响"未确认邮箱的新注册账号"，并非全量登录失效。但缺少邮件验证闭环与注册反馈，仍会造成新用户流失。
         </p>
       </div>
     </div>
@@ -172,8 +172,8 @@
   <div class="report-section">
     <h2>🔍 各维度详细分析</h2>
 
-    <h3>① 功能完整性 · 7/25（D）</h3>
-    <p>公开内容浏览（首页、灵感广场、作品/角色/场景/分镜列表）功能正常，内容库丰富。但<strong>注册、登录、创作三条主链路因 P0 网关缺陷完全无法走通</strong>，核心功能可用性极低。</p>
+    <h3>① 功能完整性 · 12/25（D）</h3>
+    <p>公开内容浏览（首页、灵感广场、作品/角色/场景/分镜列表）功能正常，内容库丰富；使用已确认账号 <code>12345</code> 登录后，工作台、项目管理页均正常加载。但<strong>核心"创建项目"功能因 P0 缺陷完全无法走通</strong>——即便登录成功也无法创建内容，核心功能可用性极低。</p>
 
     <h3>② 性能效率 · 14/15（A）</h3>
     <p>首页 <code>performance.timing</code> 实测：<strong>DOM 就绪 285ms，完全加载 909ms</strong>，远低于 3 秒目标；交互响应迅速，无卡顿。性能表现优秀。</p>
@@ -185,8 +185,8 @@
     <p>✅ 输入处理安全：用户名注入 <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code> 未触发脚本执行（alert 钩子仅记录 override，无弹窗），特殊字符被安全处理。<br>
     ⚠️ 认证设计缺陷：使用合成邮箱进行 Supabase 注册却无邮件验证闭环；注册/登录明文凭证经 <code>auth/v1</code> 传输（依赖 HTTPS，已确认为 HTTPS）。建议改用"用户名+密码"直登或补充邮件/短信验证流程。</p>
 
-    <h3>⑤ 用户体验 · 12/25（C）</h3>
-    <p>浏览体验流畅、内容展示有吸引力；但注册→登录链路"静默失败"是严重体验断点，且错误提示缺失、入口不一致，新用户几乎必然卡在第一步。</p>
+    <h3>⑤ 用户体验 · 13/25（C）</h3>
+    <p>浏览与登录体验流畅、内容展示有吸引力；但"创建项目"点击后<strong>静默失败</strong>（对话框关闭却无反馈、无创建），是严重体验断点，已登录用户同样会被卡在创作第一步。</p>
 
     <h3>⑥ 内容质量 · 8/10（B）</h3>
     <p>亮点：灵感广场内容质量高——含完整短剧（如《环印度洋》《大东非明基建》）、细致的角色设定（哥斯拉、陈默、赵虎等含外貌/性格描述）、场景与分镜脚本，文案具备可读性与创意，体现平台内容生成能力。</p>
@@ -207,20 +207,26 @@
       <div class="screenshot-item"><img src="screenshots/register-page.png" alt="注册页"><div class="caption">注册页（用户名+密码）</div></div>
       <div class="screenshot-item"><img src="screenshots/register-result.png" alt="注册静默失败"><div class="caption">注册提交后静默停留（P0 表现）</div></div>
       <div class="screenshot-item"><img src="screenshots/mobile-home.png" alt="移动端"><div class="caption">移动端（375×667）自适应</div></div>
+      <div class="screenshot-item"><img src="screenshots/login-12345-success.png" alt="登录成功"><div class="caption">账号 12345 登录成功（auth/v1/token 200，拿到 token）</div></div>
+      <div class="screenshot-item"><img src="screenshots/dashboard-12345.png" alt="工作台"><div class="caption">工作台（登录后正常加载，项目总数 0）</div></div>
+      <div class="screenshot-item"><img src="screenshots/create-dialog-3.png" alt="创建项目对话框"><div class="caption">填写完整表单后点击「创建」（必填项均合规）</div></div>
     </div>
+    <p style="margin-top: 10px; font-size: 0.85rem; color: var(--text-muted);">
+      📌 抓包佐证：点击「创建」后网络层<strong>无任何创建请求发出</strong>（仅 2 个 GET），且控制台无报错，确认为前端提交逻辑未触发后端调用。
+    </p>
   </div>
 
   <!-- Improvement Suggestions -->
   <div class="report-section">
     <h2>🔧 改进建议（按优先级）</h2>
     <div class="callout callout-danger">
-      <strong>🚨 最优先（P0）：</strong>修复注册/登录网关。要么开启 Supabase 邮箱自动确认（Auto Confirm），要么改用"用户名+密码"直接建号并立即下发会话；确保注册成功后<strong>自动登录并跳转工作台</strong>。
+      <strong>🚨 最优先（P0）：</strong>修复<strong>「创建项目」提交逻辑</strong>。当前点击「创建」对话框关闭但<strong>未向后端发起任何创建请求</strong>（已通过 fetch 钩子抓包确认），导致所有用户（含已登录用户）无法创建内容。需核查创建按钮的 onClick 是否真正调用了项目 INSERT 接口，并在成功后刷新列表/跳转编辑器。
     </div>
     <ol>
-      <li><strong>补齐注册反馈与引导</strong> [P1]：成功/失败均给出明确提示；"用户已存在"时直接引导至登录页。</li>
+      <li><strong>修复项目创建主链路</strong> [P0]：确保「创建」按钮触发后端建项目请求，成功后写入数据库并刷新项目列表。</li>
+      <li><strong>补齐注册反馈与登录闭环</strong> [P1]：开启 Supabase 邮箱自动确认或改用"用户名+密码"直登并立即下发会话；注册成功/失败均给出明确提示。</li>
       <li><strong>统一注册入口</strong> [P3]：让首页"免费注册"与"立即开始创作"都正确跳转注册页。</li>
       <li><strong>验证作品播放路径</strong> [P2]：确认"立即观看"在登录态下能正常播放，公开态下至少给出"登录后观看"提示。</li>
-      <li><strong>认证安全加固</strong> [P1]：引入邮件/短信验证闭环，避免合成邮箱带来的账户不可用风险。</li>
       <li><strong>保持性能优势</strong> [持续]：当前 909ms 加载表现优秀，后续迭代注意不要劣化。</li>
     </ol>
   </div>
