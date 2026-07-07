@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>漫剧平台 - 评测报告 | AI应用评测中心</title>
+  <title>漫剧平台（非常漫剧） - 评测报告 v2.0 | AI应用评测中心</title>
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
 </head>
@@ -25,18 +25,18 @@
 <!-- Report Header -->
 <div class="report-header">
   <div class="container">
-    <h1>🎬 漫剧平台</h1>
+    <h1>🎬 漫剧平台（非常漫剧）</h1>
     <div class="report-meta">
-      <span class="meta-item">📅 2026-06-13</span>
+      <span class="meta-item">📅 2026-07-07</span>
       <span class="meta-item">🔗 <a href="https://app-8it1txke4nwh.appmiaoda.com" target="_blank">app-8it1txke4nwh.appmiaoda.com</a></span>
-      <span class="meta-item">🎭 漫剧生成</span>
-      <span class="meta-item">📊 Framework v1.0</span>
+      <span class="meta-item">🎭 AI 短剧创作</span>
+      <span class="meta-item">📊 Framework v2.0（7维度）</span>
     </div>
-    <div class="report-summary" style="background: linear-gradient(135deg, #7c3aed, #a78bfa);">
+    <div class="report-summary" style="background: linear-gradient(135deg, #d97706, #fbbf24);">
       <h2>总体评分</h2>
-      <div class="total-score">65.0<span class="denom"> / 100</span></div>
-      <p style="margin-top: 8px; opacity: 0.9;">D级 - 较差，需要大幅改进</p>
-      <p style="margin-top: 4px; opacity: 0.8; font-size: 0.9rem;">漫剧生成平台，项目创建功能存在P0级致命缺陷，核心流程完全不可用。</p>
+      <div class="total-score">60.0<span class="denom"> / 100</span></div>
+      <p style="margin-top: 8px; opacity: 0.95;">C级 - 及格，需要改进</p>
+      <p style="margin-top: 4px; opacity: 0.9; font-size: 0.9rem;">内容库质量优秀，但<strong>注册/登录网关存在 P0 致命缺陷</strong>，新用户无法进入核心创作流程。</p>
     </div>
   </div>
 </header>
@@ -47,32 +47,64 @@
   <!-- Score Table -->
   <table class="score-table">
     <thead>
-      <tr><th>维度</th><th>得分</th><th>满分</th><th>评级</th></tr>
+      <tr><th>维度</th><th>得分</th><th>满分</th><th>进度</th><th>评级</th></tr>
     </thead>
     <tbody>
-      <tr><td>功能完整性</td><td><strong>10</strong></td><td>25</td><td><span class="tag tag-danger">D</span></td></tr>
-      <tr><td>性能效率</td><td><strong>11</strong></td><td>15</td><td><span class="tag tag-primary">B-</span></td></tr>
-      <tr><td>兼容性</td><td><strong>8</strong></td><td>10</td><td><span class="tag tag-primary">B+</span></td></tr>
-      <tr><td>安全性</td><td><strong>8</strong></td><td>10</td><td><span class="tag tag-primary">B+</span></td></tr>
-      <tr><td>用户体验</td><td><strong>15</strong></td><td>25</td><td><span class="tag tag-warning">C</span></td></tr>
-      <tr><td>内容质量</td><td><strong>8</strong></td><td>10</td><td><span class="tag tag-primary">B</span></td></tr>
-      <tr><td>边界处理</td><td><strong>5</strong></td><td>5</td><td><span class="tag tag-success">A</span></td></tr>
-      <tr class="total-row"><td>总计</td><td>65.0</td><td>100</td><td><span class="tag score-d" style="color:white;">D</span></td></tr>
+      <tr>
+        <td>功能完整性</td><td><strong>7</strong></td><td>25</td>
+        <td><span class="score-bar"><span class="score-bar-fill" style="width:28%;background:var(--danger);"></span></span></td>
+        <td><span class="tag tag-danger">D</span></td>
+      </tr>
+      <tr>
+        <td>性能效率</td><td><strong>14</strong></td><td>15</td>
+        <td><span class="score-bar"><span class="score-bar-fill" style="width:93%;background:var(--success);"></span></span></td>
+        <td><span class="tag tag-success">A</span></td>
+      </tr>
+      <tr>
+        <td>兼容性</td><td><strong>9</strong></td><td>10</td>
+        <td><span class="score-bar"><span class="score-bar-fill" style="width:90%;background:var(--success);"></span></span></td>
+        <td><span class="tag tag-success">A</span></td>
+      </tr>
+      <tr>
+        <td>安全性</td><td><strong>6</strong></td><td>10</td>
+        <td><span class="score-bar"><span class="score-bar-fill" style="width:60%;background:var(--warning);"></span></span></td>
+        <td><span class="tag tag-warning">C</span></td>
+      </tr>
+      <tr>
+        <td>用户体验</td><td><strong>12</strong></td><td>25</td>
+        <td><span class="score-bar"><span class="score-bar-fill" style="width:48%;background:var(--warning);"></span></span></td>
+        <td><span class="tag tag-warning">C</span></td>
+      </tr>
+      <tr>
+        <td>内容质量</td><td><strong>8</strong></td><td>10</td>
+        <td><span class="score-bar"><span class="score-bar-fill" style="width:80%;background:var(--primary);"></span></span></td>
+        <td><span class="tag tag-primary">B</span></td>
+      </tr>
+      <tr>
+        <td>边界处理</td><td><strong>4</strong></td><td>5</td>
+        <td><span class="score-bar"><span class="score-bar-fill" style="width:80%;background:var(--primary);"></span></span></td>
+        <td><span class="tag tag-primary">B</span></td>
+      </tr>
+      <tr class="total-row"><td>总计</td><td>60.0</td><td>100</td><td></td><td><span class="tag" style="background:var(--warning);color:#fff;">C</span></td></tr>
     </tbody>
   </table>
 
   <!-- Application Overview -->
   <div class="report-section">
     <h2>📱 应用概述</h2>
-    <p>漫剧平台是一个漫剧生成平台，旨在让用户能够创建和管理漫剧项目。平台提供项目创建、漫剧编辑、内容管理等功能。</p>
+    <p>「非常漫剧」是一个 AI 驱动的短剧创作平台，主打"一键生成专业级短剧"。首页展示创作入口、核心功能介绍与精选作品；用户可从「灵感广场」浏览社区作品、角色、场景与分镜。真正的产品价值在于<strong>注册 → 登录 → 创作</strong>这条主链路。</p>
 
-    <h3>核心功能</h3>
+    <h3>测试覆盖的核心链路</h3>
     <ul>
-      <li>📝 项目创建 - 创建新的漫剧项目</li>
-      <li>🎨 漫剧编辑 - 编辑漫剧内容和画面</li>
-      <li>📚 内容管理 - 管理漫剧项目列表</li>
-      <li>👥 用户系统 - 注册和登录功能</li>
+      <li>📖 浏览作品 / 灵感广场（公开内容，无需登录）</li>
+      <li>📝 注册流程（点击"立即开始创作"进入注册页）</li>
+      <li>🔑 登录流程（注册成功后应自动登录进入工作台）</li>
+      <li>🎬 创作流程（登录后才能使用——本次测试中因登录网关故障而无法到达）</li>
     </ul>
+
+    <div class="callout callout-info">
+      <strong>测试环境：</strong> Windows / Chromium（agent-browser, Playwright）；网络请求通过页面注入的 fetch/XHR 钩子进行抓包分析。
+    </div>
   </div>
 
   <!-- Key Issues -->
@@ -83,12 +115,21 @@
     <div class="defect-item defect-p0">
       <span class="defect-badge" style="background: var(--danger);">P0</span>
       <div>
-        <strong>项目创建功能完全不可用</strong>
+        <strong>注册 / 登录网关完全失效，新用户无法进入创作流程</strong>
         <p style="margin-top: 4px; font-size: 0.9rem;">
-          填写项目信息并提交后，系统无任何响应，项目不会被创建。尝试了多种输入组合（不同项目名称、描述、类型），均无法成功创建项目。这是一个阻塞性缺陷，导致核心功能完全不可用。
+          完整缺陷链（已通过抓包确认）：
+        </p>
+        <ol style="margin-top:6px; font-size:0.88rem; line-height:1.7;">
+          <li>注册时前端将"用户名"拼成 <code>用户名@miaoda.com</code> 这类<strong>无法验证的邮箱</strong>发往 Supabase（<code>auth/v1/signup</code>）。</li>
+          <li>首次提交后端返回 200 并创建用户，但因邮箱未确认，<strong>不返回会话 token</strong>；前端未做"请查收验证邮件"提示，也未跳转，<strong>静默停留在注册页</strong>（localStorage 无 token，URL 仍为 <code>/register</code>）。</li>
+          <li>用户再次点击"注册"→ 后端返回 <strong>422 <code>user_already_exists</code></strong>（"User already registered"），前端无任何友好引导。</li>
+          <li>用户改用"登录"→ 后端返回 <strong>400 <code>invalid_credentials</code></strong>（邮箱未确认，凭证无效）。</li>
+        </ol>
+        <p style="margin-top: 8px; font-size: 0.88rem; color: var(--text-muted);">
+          结论：一条完全合规的新用户路径（注册即用）被彻底阻断。由于创作是登录后功能，<strong>核心产品价值对全体新用户不可用</strong>。
         </p>
         <p style="margin-top: 8px; font-size: 0.85rem; color: var(--text-muted);">
-          复现步骤：① 登录平台 → ② 点击"新建项目" → ③ 填写项目名称和描述 → ④ 点击提交 → ⑤ 无任何响应，项目列表仍为空
+          复现步骤：① 打开首页 → ② 点击"立即开始创作" → ③ 填写用户名/密码提交 → ④ 页面无跳转、无提示 → ⑤ 重试报"用户已存在" → ⑥ 登录报"凭证无效"
         </p>
       </div>
     </div>
@@ -96,31 +137,91 @@
     <h3>P1 严重缺陷 - 1个</h3>
     <div class="defect-item defect-p1">
       <span class="defect-badge" style="background: var(--warning);">P1</span>
-      <div><strong>页面加载后部分元素未正确渲染</strong></div>
+      <div>
+        <strong>注册失败缺乏用户反馈与引导</strong>
+        <p style="margin-top: 4px; font-size: 0.9rem;">
+          首次注册后端未返回会话时无成功/失败提示；再次注册仅以 422 静默失败，用户无法判断"是注册成功了还是失败了"。缺少"去登录 / 重发验证邮件"等引导，极易造成用户流失。
+        </p>
+      </div>
     </div>
 
-    <h3>P2 一般缺陷 - 2个</h3>
+    <h3>P2 一般缺陷 - 1个</h3>
     <div class="defect-item defect-p2">
       <span class="defect-badge" style="background: #eab308;">P2</span>
-      <div><strong>导航菜单响应较慢</strong></div>
+      <div>
+        <strong>作品"立即观看"未产生可感知的播放行为</strong>
+        <p style="margin-top: 4px; font-size: 0.9rem;">
+          在灵感广场点击作品的"立即观看"或卡片，页面路由未变化，也未明显弹出播放器（截图显示仅轮播图切换）。视频实际播放路径需登录后才能验证，公开态下的可点击性存疑。
+        </p>
+      </div>
     </div>
-    <div class="defect-item defect-p2">
-      <span class="defect-badge" style="background: #eab308;">P2</span>
-      <div><strong>缺少加载状态提示</strong></div>
+
+    <h3>P3 轻微缺陷 - 1个</h3>
+    <div class="defect-item defect-p3">
+      <span class="defect-badge" style="background: var(--success);">P3</span>
+      <div>
+        <strong>首页"免费注册"按钮点击无响应</strong>
+        <p style="margin-top: 4px; font-size: 0.9rem;">
+          首页底部的"免费注册"按钮点击后未发生跳转，仅有"立即开始创作"可正确进入注册页，入口行为不一致。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dimension Details -->
+  <div class="report-section">
+    <h2>🔍 各维度详细分析</h2>
+
+    <h3>① 功能完整性 · 7/25（D）</h3>
+    <p>公开内容浏览（首页、灵感广场、作品/角色/场景/分镜列表）功能正常，内容库丰富。但<strong>注册、登录、创作三条主链路因 P0 网关缺陷完全无法走通</strong>，核心功能可用性极低。</p>
+
+    <h3>② 性能效率 · 14/15（A）</h3>
+    <p>首页 <code>performance.timing</code> 实测：<strong>DOM 就绪 285ms，完全加载 909ms</strong>，远低于 3 秒目标；交互响应迅速，无卡顿。性能表现优秀。</p>
+
+    <h3>③ 兼容性 · 9/10（A）</h3>
+    <p>桌面端（1280×800）与移动端（375×667）视口下布局均正常自适应，导航与 CTA 按钮在移动端保持可点击。扣 1 分因"免费注册"入口在移动端同样无响应。</p>
+
+    <h3>④ 安全性 · 6/10（C）</h3>
+    <p>✅ 输入处理安全：用户名注入 <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code> 未触发脚本执行（alert 钩子仅记录 override，无弹窗），特殊字符被安全处理。<br>
+    ⚠️ 认证设计缺陷：使用合成邮箱进行 Supabase 注册却无邮件验证闭环；注册/登录明文凭证经 <code>auth/v1</code> 传输（依赖 HTTPS，已确认为 HTTPS）。建议改用"用户名+密码"直登或补充邮件/短信验证流程。</p>
+
+    <h3>⑤ 用户体验 · 12/25（C）</h3>
+    <p>浏览体验流畅、内容展示有吸引力；但注册→登录链路"静默失败"是严重体验断点，且错误提示缺失、入口不一致，新用户几乎必然卡在第一步。</p>
+
+    <h3>⑥ 内容质量 · 8/10（B）</h3>
+    <p>亮点：灵感广场内容质量高——含完整短剧（如《环印度洋》《大东非明基建》）、细致的角色设定（哥斯拉、陈默、赵虎等含外貌/性格描述）、场景与分镜脚本，文案具备可读性与创意，体现平台内容生成能力。</p>
+
+    <h3>⑦ 边界处理 · 4/5（B）</h3>
+    <p>✅ 空输入：提交空表单正确提示"请填写完整信息，用户名和密码为必填项"。<br>
+    ✅ 特殊字符：XSS Payload 被安全处理，未导致页面崩溃。<br>
+    扣 1 分：重复注册未给出"已存在，请直接登录"之类的智能引导。</p>
+  </div>
+
+  <!-- Screenshots -->
+  <div class="report-section">
+    <h2>🖼️ 测试证据（截图）</h2>
+    <div class="screenshot-gallery">
+      <div class="screenshot-item"><img src="screenshots/homepage.png" alt="首页"><div class="caption">首页（加载 909ms）</div></div>
+      <div class="screenshot-item"><img src="screenshots/inspiration-square.png" alt="灵感广场"><div class="caption">灵感广场（作品库，分类丰富）</div></div>
+      <div class="screenshot-item"><img src="screenshots/watch-modal.png" alt="作品卡"><div class="caption">点击"立即观看"后轮播切换至角色卡</div></div>
+      <div class="screenshot-item"><img src="screenshots/register-page.png" alt="注册页"><div class="caption">注册页（用户名+密码）</div></div>
+      <div class="screenshot-item"><img src="screenshots/register-result.png" alt="注册静默失败"><div class="caption">注册提交后静默停留（P0 表现）</div></div>
+      <div class="screenshot-item"><img src="screenshots/mobile-home.png" alt="移动端"><div class="caption">移动端（375×667）自适应</div></div>
     </div>
   </div>
 
   <!-- Improvement Suggestions -->
   <div class="report-section">
-    <h2>🔧 改进建议</h2>
+    <h2>🔧 改进建议（按优先级）</h2>
     <div class="callout callout-danger">
-      <strong>🚨 最优先：</strong>修复项目创建功能的P0缺陷。这是核心功能，必须在发布前解决。
+      <strong>🚨 最优先（P0）：</strong>修复注册/登录网关。要么开启 Supabase 邮箱自动确认（Auto Confirm），要么改用"用户名+密码"直接建号并立即下发会话；确保注册成功后<strong>自动登录并跳转工作台</strong>。
     </div>
     <ol>
-      <li><strong>修复项目创建接口</strong> [P0] - 检查后端API是否正常响应，排查表单提交逻辑</li>
-      <li><strong>添加提交反馈</strong> [P1] - 提交后显示loading状态和成功/失败提示</li>
-      <li><strong>优化页面渲染</strong> [P1] - 确保所有元素在页面加载后正确显示</li>
-      <li><strong>添加加载状态提示</strong> [P2] - 异步操作时显示加载动画</li>
+      <li><strong>补齐注册反馈与引导</strong> [P1]：成功/失败均给出明确提示；"用户已存在"时直接引导至登录页。</li>
+      <li><strong>统一注册入口</strong> [P3]：让首页"免费注册"与"立即开始创作"都正确跳转注册页。</li>
+      <li><strong>验证作品播放路径</strong> [P2]：确认"立即观看"在登录态下能正常播放，公开态下至少给出"登录后观看"提示。</li>
+      <li><strong>认证安全加固</strong> [P1]：引入邮件/短信验证闭环，避免合成邮箱带来的账户不可用风险。</li>
+      <li><strong>保持性能优势</strong> [持续]：当前 909ms 加载表现优秀，后续迭代注意不要劣化。</li>
     </ol>
   </div>
 
@@ -130,7 +231,7 @@
 <footer class="site-footer">
   <div class="container">
     <p>AI应用评测中心 &copy; 2026 | 基于 app-testing-framework v2.0</p>
-    <p>评测工具：agent-browser (Playwright) | 评测框架：7大维度100分制</p>
+    <p>评测工具：agent-browser (Playwright) + 网络抓包 | 评测框架：7大维度100分制</p>
   </div>
 </footer>
 
