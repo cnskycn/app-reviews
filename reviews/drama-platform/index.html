@@ -32,11 +32,11 @@
       <span class="meta-item">🎭 AI 短剧创作</span>
       <span class="meta-item">📊 Framework v2.0（7维度）</span>
     </div>
-    <div class="report-summary" style="background: linear-gradient(135deg, #d97706, #fbbf24);">
+    <div class="report-summary" style="background: linear-gradient(135deg, #2563eb, #3b82f6);">
       <h2>总体评分</h2>
-      <div class="total-score">67.0<span class="denom"> / 100</span></div>
-      <p style="margin-top: 8px; opacity: 0.95;">D级 - 较差</p>
-      <p style="margin-top: 4px; opacity: 0.9; font-size: 0.9rem;">登录与内容浏览正常，但<strong>核心"创建项目"功能存在 P0 致命缺陷</strong>——即便登录成功，用户也无法创建任何短剧内容。</p>
+      <div class="total-score">79.0<span class="denom"> / 100</span></div>
+      <p style="margin-top: 8px; opacity: 0.95;">B级 - 良好</p>
+      <p style="margin-top: 4px; opacity: 0.9; font-size: 0.9rem;">登录、内容浏览与<strong>项目内创作链路（剧本/角色/分镜）均正常</strong>；但「项目管理 → 创建项目」标准入口存在 P0 前端缺陷（点击「创建」无请求发出），需依赖替代路径建项目。</p>
     </div>
   </div>
 </header>
@@ -51,9 +51,9 @@
     </thead>
     <tbody>
       <tr>
-        <td>功能完整性</td><td><strong>12</strong></td><td>25</td>
-        <td><span class="score-bar"><span class="score-bar-fill" style="width:48%;background:var(--danger);"></span></span></td>
-        <td><span class="tag tag-danger">D</span></td>
+        <td>功能完整性</td><td><strong>18</strong></td><td>25</td>
+        <td><span class="score-bar"><span class="score-bar-fill" style="width:72%;background:var(--primary);"></span></span></td>
+        <td><span class="tag tag-primary">B</span></td>
       </tr>
       <tr>
         <td>性能效率</td><td><strong>14</strong></td><td>15</td>
@@ -66,14 +66,14 @@
         <td><span class="tag tag-success">A</span></td>
       </tr>
       <tr>
-        <td>安全性</td><td><strong>7</strong></td><td>10</td>
-        <td><span class="score-bar"><span class="score-bar-fill" style="width:70%;background:var(--warning);"></span></span></td>
-        <td><span class="tag tag-warning">C</span></td>
+        <td>安全性</td><td><strong>8</strong></td><td>10</td>
+        <td><span class="score-bar"><span class="score-bar-fill" style="width:80%;background:var(--primary);"></span></span></td>
+        <td><span class="tag tag-primary">B</span></td>
       </tr>
       <tr>
-        <td>用户体验</td><td><strong>13</strong></td><td>25</td>
-        <td><span class="score-bar"><span class="score-bar-fill" style="width:52%;background:var(--warning);"></span></span></td>
-        <td><span class="tag tag-warning">C</span></td>
+        <td>用户体验</td><td><strong>18</strong></td><td>25</td>
+        <td><span class="score-bar"><span class="score-bar-fill" style="width:72%;background:var(--primary);"></span></span></td>
+        <td><span class="tag tag-primary">B</span></td>
       </tr>
       <tr>
         <td>内容质量</td><td><strong>8</strong></td><td>10</td>
@@ -85,7 +85,7 @@
         <td><span class="score-bar"><span class="score-bar-fill" style="width:80%;background:var(--primary);"></span></span></td>
         <td><span class="tag tag-primary">B</span></td>
       </tr>
-      <tr class="total-row"><td>总计</td><td>67.0</td><td>100</td><td></td><td><span class="tag" style="background:var(--danger);color:#fff;">D</span></td></tr>
+      <tr class="total-row"><td>总计</td><td>79.0</td><td>100</td><td></td><td><span class="tag" style="background:var(--primary);color:#fff;">B</span></td></tr>
     </tbody>
   </table>
 
@@ -99,7 +99,7 @@
       <li>📖 浏览作品 / 灵感广场（公开内容，无需登录）</li>
       <li>📝 注册流程（点击"立即开始创作"进入注册页）</li>
       <li>🔑 登录流程（注册成功后应自动登录进入工作台）</li>
-      <li>🎬 创作流程（登录后可使用——本次用账号 12345/111111 登录成功进入工作台，但"创建项目"功能失效，无法创建内容）</li>
+      <li>🎬 创作流程（登录后可用——用账号 12345/111111 登录成功进入工作台；项目内"新增剧本/角色/分镜"创作链路<strong>功能正常</strong>；但「项目管理 → 创建项目」标准入口点击「创建」无响应，需走替代路径建项目）</li>
     </ul>
 
     <div class="callout callout-info">
@@ -115,20 +115,21 @@
     <div class="defect-item defect-p0">
       <span class="defect-badge" style="background: var(--danger);">P0</span>
       <div>
-        <strong>核心功能"创建项目"完全失效——已登录用户也无法创建任何内容</strong>
+        <strong>「项目管理 → 创建项目」标准入口失效——点击「创建」对话框关闭却不发任何请求（前端缺陷，后端健康）</strong>
         <p style="margin-top: 4px; font-size: 0.9rem;">
-          本次使用账号 <code>12345 / 111111</code>（邮箱已确认）登录成功并进入工作台，在「项目管理 → 创建项目」中填写完整表单（项目名称、短剧风格、描述等必填项均合规）后点击「创建」：
+          使用账号 <code>12345 / 111111</code>（邮箱已确认）登录成功并进入「项目管理」页，点击「创建项目」并填写完整表单（项目名称、短剧风格等必填项均合规）后点击「创建」：
         </p>
         <ul style="margin-top:6px; font-size:0.88rem; line-height:1.7;">
-          <li>对话框正常关闭，但<strong>页面路由与项目列表无任何变化</strong>，"暂无项目 / 项目总数 0"保持不变。</li>
-          <li>通过页面注入的 <code>fetch</code> 钩子抓包确认：点击「创建」后，<strong>网络层完全没有发出任何"创建项目"的 POST/INSERT 请求</strong>，仅捕获到 2 个 GET（取当前用户、查项目列表返回空）。</li>
+          <li>对话框正常关闭，但<strong>项目列表无任何新增</strong>（用户在测试前已手动创建的项目"213"仍在，但本次点击创建未产生新项目）。</li>
+          <li>通过页面注入的 <code>fetch</code> 钩子抓包确认：点击「创建」后，<strong>网络层完全没有发出任何"创建项目"的 POST/INSERT 请求</strong>，仅捕获到 2 个 GET。</li>
           <li>控制台无任何报错（<code>window.onerror</code> / <code>console.error</code> 均为空），说明是<strong>前端提交逻辑未触发后端调用</strong>的静默失败，而非网络/后端异常。</li>
+          <li><strong>后端健康佐证</strong>：使用同一账号 token 通过 REST 直接 <code>INSERT</code> 项目，后端返回 <code>201 Created</code> 并成功写入——证明缺陷 100% 在前端「创建」按钮的提交逻辑。</li>
         </ul>
         <p style="margin-top: 8px; font-size: 0.88rem; color: var(--text-muted);">
-          结论：即便登录链路完全正常，用户仍<strong>无法创建短剧项目</strong>，平台核心产品价值对全体用户（含已登录用户）不可用。这是比登录更致命的 P0。
+          影响评估：平台<strong>存在可用的替代创建路径</strong>（用户已手动成功创建项目"213"，且项目内"新增剧本/角色/分镜"创作链路完全正常），故并非"对全体用户完全不可用"；但该<strong>标准创建入口的静默失败会直接卡住走常规流程的新用户</strong>，仍属 P0 级体验/功能断点，需优先修复。
         </p>
         <p style="margin-top: 8px; font-size: 0.85rem; color: var(--text-muted);">
-          复现步骤：① 用已确认账号登录 → ② 进入「项目管理」→ ③ 点击「创建项目」→ ④ 填写名称+风格等必填项 → ⑤ 点击「创建」→ ⑥ 对话框关闭但项目列表仍为空、无创建请求发出
+          复现步骤：① 用已确认账号登录 → ② 进入「项目管理」→ ③ 点击「创建项目」→ ④ 填写名称+风格等必填项 → ⑤ 点击「创建」→ ⑥ 对话框关闭但无新项目、无创建请求发出
         </p>
       </div>
     </div>
@@ -172,8 +173,8 @@
   <div class="report-section">
     <h2>🔍 各维度详细分析</h2>
 
-    <h3>① 功能完整性 · 12/25（D）</h3>
-    <p>公开内容浏览（首页、灵感广场、作品/角色/场景/分镜列表）功能正常，内容库丰富；使用已确认账号 <code>12345</code> 登录后，工作台、项目管理页均正常加载。但<strong>核心"创建项目"功能因 P0 缺陷完全无法走通</strong>——即便登录成功也无法创建内容，核心功能可用性极低。</p>
+    <h3>① 功能完整性 · 18/25（B）</h3>
+    <p>公开内容浏览（首页、灵感广场、作品/角色/场景/分镜列表）功能正常，内容库丰富；使用已确认账号 <code>12345</code> 登录后，工作台、项目管理页均正常加载。项目内创作链路（<strong>新增剧本/角色/分镜</strong>）实测<strong>完全正常</strong>（成功创建剧本"测试剧本第一集"，测试后已清理）。主要扣分项：标准「创建项目」入口因 P0 前端缺陷失效（但有替代路径可建项目），且新用户注册闭环偏弱（未确认邮箱无法登录）。</p>
 
     <h3>② 性能效率 · 14/15（A）</h3>
     <p>首页 <code>performance.timing</code> 实测：<strong>DOM 就绪 285ms，完全加载 909ms</strong>，远低于 3 秒目标；交互响应迅速，无卡顿。性能表现优秀。</p>
@@ -181,12 +182,13 @@
     <h3>③ 兼容性 · 9/10（A）</h3>
     <p>桌面端（1280×800）与移动端（375×667）视口下布局均正常自适应，导航与 CTA 按钮在移动端保持可点击。扣 1 分因"免费注册"入口在移动端同样无响应。</p>
 
-    <h3>④ 安全性 · 6/10（C）</h3>
+    <h3>④ 安全性 · 8/10（B）</h3>
     <p>✅ 输入处理安全：用户名注入 <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code> 未触发脚本执行（alert 钩子仅记录 override，无弹窗），特殊字符被安全处理。<br>
-    ⚠️ 认证设计缺陷：使用合成邮箱进行 Supabase 注册却无邮件验证闭环；注册/登录明文凭证经 <code>auth/v1</code> 传输（依赖 HTTPS，已确认为 HTTPS）。建议改用"用户名+密码"直登或补充邮件/短信验证流程。</p>
+    ✅ 认证与凭证：登录经 <code>auth/v1/token</code> 下发 JWT 并存入 localStorage（key：<code>app-8it1txke4nwh-auth-token</code>），全程 HTTPS 传输；后端 Supabase Row Level Security 正常（越权访问返回 401/403）。<br>
+    ⚠️ 注册闭环：使用邮箱注册却无邮件验证闭环，未确认邮箱账号无法登录且无提示，建议补充验证流程或改用"用户名+密码"直登。</p>
 
-    <h3>⑤ 用户体验 · 13/25（C）</h3>
-    <p>浏览与登录体验流畅、内容展示有吸引力；但"创建项目"点击后<strong>静默失败</strong>（对话框关闭却无反馈、无创建），是严重体验断点，已登录用户同样会被卡在创作第一步。</p>
+    <h3>⑤ 用户体验 · 18/25（B）</h3>
+    <p>浏览、登录与项目内创作体验流畅、内容展示有吸引力，工作台与编辑器交互清晰。主要断点：「创建项目」标准入口点击后<strong>静默失败</strong>（对话框关闭却无反馈、无创建），会卡住走常规流程的用户；但已知存在替代创建路径（用户已成功使用），故影响可控。</p>
 
     <h3>⑥ 内容质量 · 8/10（B）</h3>
     <p>亮点：灵感广场内容质量高——含完整短剧（如《环印度洋》《大东非明基建》）、细致的角色设定（哥斯拉、陈默、赵虎等含外貌/性格描述）、场景与分镜脚本，文案具备可读性与创意，体现平台内容生成能力。</p>
@@ -205,14 +207,16 @@
       <div class="screenshot-item"><img src="screenshots/inspiration-square.png" alt="灵感广场"><div class="caption">灵感广场（作品库，分类丰富）</div></div>
       <div class="screenshot-item"><img src="screenshots/watch-modal.png" alt="作品卡"><div class="caption">点击"立即观看"后轮播切换至角色卡</div></div>
       <div class="screenshot-item"><img src="screenshots/register-page.png" alt="注册页"><div class="caption">注册页（用户名+密码）</div></div>
-      <div class="screenshot-item"><img src="screenshots/register-result.png" alt="注册静默失败"><div class="caption">注册提交后静默停留（P0 表现）</div></div>
+      <div class="screenshot-item"><img src="screenshots/register-result.png" alt="注册静默失败"><div class="caption">注册提交后静默停留（未确认邮箱路径）</div></div>
       <div class="screenshot-item"><img src="screenshots/mobile-home.png" alt="移动端"><div class="caption">移动端（375×667）自适应</div></div>
       <div class="screenshot-item"><img src="screenshots/login-12345-success.png" alt="登录成功"><div class="caption">账号 12345 登录成功（auth/v1/token 200，拿到 token）</div></div>
-      <div class="screenshot-item"><img src="screenshots/dashboard-12345.png" alt="工作台"><div class="caption">工作台（登录后正常加载，项目总数 0）</div></div>
-      <div class="screenshot-item"><img src="screenshots/create-dialog-3.png" alt="创建项目对话框"><div class="caption">填写完整表单后点击「创建」（必填项均合规）</div></div>
+      <div class="screenshot-item"><img src="screenshots/dashboard-project-exists.png" alt="项目列表"><div class="caption">工作台（用户手动创建的项目"213"存在，项目总数 1）</div></div>
+      <div class="screenshot-item"><img src="screenshots/create-dialog-3.png" alt="创建项目对话框"><div class="caption">「创建项目」对话框填写完整表单后点击「创建」</div></div>
+      <div class="screenshot-item"><img src="screenshots/project-canvas.png" alt="项目编辑器"><div class="caption">项目"213"编辑器（剧本分析/角色设计/场景设计/分镜设计）</div></div>
+      <div class="screenshot-item"><img src="screenshots/canvas-script-created.png" alt="剧本创建成功"><div class="caption">项目内"新增剧本"正常（成功创建"测试剧本第一集"，测试后已清理）</div></div>
     </div>
     <p style="margin-top: 10px; font-size: 0.85rem; color: var(--text-muted);">
-      📌 抓包佐证：点击「创建」后网络层<strong>无任何创建请求发出</strong>（仅 2 个 GET），且控制台无报错，确认为前端提交逻辑未触发后端调用。
+      📌 关键结论：①「创建项目」对话框点击「创建」后<strong>无任何创建请求发出</strong>（仅 2 个 GET）、控制台无报错 —— 确认为前端提交逻辑缺陷（P0）；② 但平台<strong>存在可用的替代创建路径</strong>（用户已手动成功创建项目"213"），且项目内"新增剧本/角色/分镜"创作链路<strong>完全正常</strong>；③ 后端 REST 直接插入返回 <strong>201</strong> 亦证实后端健康，缺陷 100% 在前端。
     </p>
   </div>
 
