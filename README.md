@@ -31,6 +31,11 @@
 | 演员请就位-美加墨世界杯 | 77.0/100 | C | 2026-06-22 |
 | 漫剧平台 | 65.0/100 | D | 2026-06-13 |
 | 非常短剧平台 | 60.0/100 | D | 2026-06-13 |
+| 算盘·科普（看见一千年） | 89.0/100 | B | 2026-07-28 |
+| 梦织 SOMNIA | 84.0/100 | B | 2026-08-02 |
+| 拍诗成画 | 72.0/100 | C | 2026-08-02 |
+| 虚拟化学实验室 | 76.0/100 | B | 2026-08-02 |
+| 微境迷途 · Micro Realm Lost Journey | 85.0/100 | B | 2026-08-02 |
 
 ## 仓库结构
 
@@ -54,9 +59,25 @@ app-reviews/
 │   ├── actor-world-cup/                # 演员请就位评测
 │   │   └── index.html                  # 评测报告
 │   ├── drama-platform/                 # 漫剧平台评测
+│   │   ├── index.html                  # 评测报告
+│   │   └── screenshots/                # 截图证据（17张）
+│   ├── short-drama-platform/           # 非常短剧平台评测
 │   │   └── index.html                  # 评测报告
-│   └── short-drama-platform/           # 非常短剧平台评测
-│       └── index.html                  # 评测报告
+│   ├── d893lz64mrcx/                   # 算盘·科普评测
+│   │   ├── index.html                  # 评测报告
+│   │   └── screenshots/                # 截图证据（9张）
+│   ├── coridhb1xjwh/                   # 梦织 SOMNIA 评测
+│   │   ├── index.html                  # 评测报告
+│   │   └── screenshots/                # 截图证据（8张）
+│   ├── d3dssowbknpd/                   # 拍诗成画评测
+│   │   ├── index.html                  # 评测报告
+│   │   └── screenshots/                # 截图证据（8张）
+│   ├── cxswx4kagd1d/                   # 虚拟化学实验室评测
+│   │   ├── index.html                  # 评测报告
+│   │   └── screenshots/                # 截图证据（6张）
+│   └── czk0pbn0ub5t/                   # 微境迷途评测
+│       ├── index.html                  # 评测报告
+│       └── screenshots/                # 截图证据（15张）
 ```
 
 ## 图片和视频嵌入方案
