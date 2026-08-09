@@ -36,6 +36,8 @@
 | 拍诗成画 | 72.0/100 | C | 2026-08-02 |
 | 虚拟化学实验室 | 76.0/100 | B | 2026-08-02 |
 | 微境迷途 · Micro Realm Lost Journey | 85.0/100 | B | 2026-08-02 |
+| 零点防线·红客使命 | 85.0/100 | B | 2026-08-10 |
+| 西游小妖怪 | 89.0/100 | B | 2026-08-10 |
 
 ## 仓库结构
 
@@ -75,7 +77,13 @@ app-reviews/
 │   ├── cxswx4kagd1d/                   # 虚拟化学实验室评测
 │   │   ├── index.html                  # 评测报告
 │   │   └── screenshots/                # 截图证据（6张）
-│   └── czk0pbn0ub5t/                   # 微境迷途评测
+│   ├── czk0pbn0ub5t/                   # 微境迷途评测
+│   │   ├── index.html                  # 评测报告
+│   │   └── screenshots/                # 截图证据（15张）
+│   ├── ctihcn19faip/                   # 零点防线·红客使命评测
+│   │   ├── index.html                  # 评测报告
+│   │   └── screenshots/                # 截图证据（16张）
+│   └── ddyrunt92qkh/                   # 西游小妖怪评测
 │       ├── index.html                  # 评测报告
 │       └── screenshots/                # 截图证据（15张）
 ```
